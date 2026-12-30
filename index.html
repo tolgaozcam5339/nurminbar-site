@@ -1,122 +1,53 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NurMinbar: Quran, duas and calm reminders</title>
-<link rel="canonical" href="https://nurminbar.com/">
-<meta name="description" content="Islamic printables shop, support our daily reminders, and follow NurMinbar on YouTube, Instagram, TikTok, Facebook and X.">
-<meta property="og:title" content="NurMinbar">
-<meta property="og:description" content="Quran verses, duas and calm reminders. Every verse shown with its source.">
-<meta property="og:image" content="https://nurminbar.com/img/kapak.png">
-<meta name="theme-color" content="#1F2A1E">
-<link rel="icon" href="img/logo.png">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NurMinbar Finds · Home finds that make life easier</title>
+<meta name="description" content="Useful home, kitchen and lighting finds from our videos. Every product link in one place.">
+<link rel="canonical" href="https://nurminbar.com/"><meta property="og:title" content="NurMinbar Finds"><meta property="og:description" content="Home finds that make life easier. Every product from our videos, in one place."><meta property="og:image" content="https://nurminbar.com/finds/logo.jpg">
+<link rel="icon" href="finds/logo.jpg">
 <style>
-@font-face{font-family:Manrope;src:url("font/Manrope.ttf") format("truetype");font-weight:200 800;font-display:swap}
-:root{--zemin:#1F2A1E;--zemin2:#273526;--isik:#F2C14E;--acik:#F5F0E6;--ikincil:#6B7A3F;--cizgi:rgba(245,240,230,.14)}
-*{box-sizing:border-box}
-html{background:var(--zemin)}
-body{margin:0;min-height:100vh;color:var(--acik);font-family:Manrope,system-ui,sans-serif;
- background:
-  radial-gradient(ellipse 80% 50% at 50% 0%,rgba(242,193,78,.10),transparent 70%),
-  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Cpath d='M32 6l6 6-6 6-6-6z' fill='%23F2C14E' fill-opacity='.07'/%3E%3Cpath d='M0 40h16v-8h32v8h16' fill='none' stroke='%23F5F0E6' stroke-opacity='.04' stroke-width='2'/%3E%3C/svg%3E"),
-  var(--zemin)}
-main{max-width:520px;margin:0 auto;padding:0 18px 40px}
-.kapak{margin:0 -18px;aspect-ratio:4/1;background:url("img/kapak.png") center/cover;border-bottom:1px solid var(--cizgi)}
-.kimlik{text-align:center;padding-top:40px}
-.kimlik img{width:88px;height:88px;border-radius:22px;border:3px solid var(--zemin);box-shadow:0 0 0 1px var(--isik);display:block;margin:0 auto 12px}
-h1{font-size:26px;font-weight:700;margin:0 0 4px;letter-spacing:-.01em}
-.alt{margin:0;opacity:.8;font-size:15px;line-height:1.5}
-.sosyal{display:flex;justify-content:center;gap:10px;margin:16px 0 26px}
-.sosyal a{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--cizgi);color:var(--acik);transition:.15s}
-.sosyal a:hover,.sosyal a:focus-visible{border-color:var(--isik);color:var(--isik);outline:none}
-.sosyal svg{width:19px;height:19px;fill:currentColor}
-.kart{display:block;text-decoration:none;color:inherit;border-radius:18px;overflow:hidden;margin:0 0 14px;border:1px solid var(--cizgi);background:var(--zemin2);transition:transform .15s,border-color .15s}
-.kart:hover,.kart:focus-visible{transform:translateY(-2px);border-color:var(--isik);outline:none}
-.kart .ust{padding:20px 20px 0;display:flex;gap:14px;align-items:flex-start}
-.ikon{flex:none;width:46px;height:46px;border-radius:12px;display:grid;place-items:center;background:rgba(242,193,78,.14);color:var(--isik)}
-.ikon svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.etiket{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--isik);font-weight:700;margin:2px 0 4px}
-.kart h2{font-size:19px;margin:0 0 4px;font-weight:700}
-.kart p{margin:0;font-size:14px;line-height:1.5;opacity:.82}
-.raf{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 14px}
-.raf a{display:flex;flex-direction:column;text-decoration:none;color:inherit;border:1px solid var(--cizgi);border-radius:14px;overflow:hidden;background:var(--zemin2);padding-bottom:12px}
-.raf a:hover,.raf a:focus-visible{border-color:var(--isik);outline:none}
-.raf img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;display:block}
-.raf b{font-size:14px;line-height:1.3;padding:10px 12px 2px}
-.raf span{font-size:12px;line-height:1.4;opacity:.75;padding:0 12px}
-.bolum{font-size:19px;margin:0 0 4px;font-weight:700}
-.bolum+p{margin:0 0 14px;font-size:14px;opacity:.82;line-height:1.5}
-.tum{display:block;text-decoration:none;margin:0 0 22px}
-.cta{margin:16px 20px 20px;padding:14px;border-radius:12px;text-align:center;font-weight:700;font-size:16px}
-.cta.dolu{background:var(--isik);color:var(--zemin)}
-.cta.cizgi{border:1.5px solid var(--isik);color:var(--isik)}
-.not{font-size:12px;opacity:.6;margin:10px 20px 0}
-.kucuk{display:flex;gap:10px;margin:0 0 14px}
-.kucuk a{flex:1;text-decoration:none;color:inherit;border:1px solid var(--cizgi);border-radius:14px;padding:14px;font-size:14px;font-weight:600;background:rgba(39,53,38,.6)}
-.kucuk a span{display:block;font-size:12px;font-weight:500;opacity:.65;margin-top:3px}
-.kucuk a[aria-disabled=true]{pointer-events:none}
-.guven{margin:26px 0 0;padding:16px 18px;border-left:3px solid var(--isik);background:rgba(39,53,38,.6);border-radius:0 12px 12px 0;font-size:13px;line-height:1.6;opacity:.9}
-.guven b{color:var(--isik)}
-footer{text-align:center;margin-top:24px;font-size:12px;opacity:.55;line-height:1.7}
-footer a{color:inherit}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
-</style>
-</head>
-<body>
+:root{--lac:#232f3e;--koyu:#131921;--tur:#ff9900;--sari:#ffd814;--sariK:#f7ca00;--zemin:#eaeded;--yazi:#0f1111;--gri:#565959;--bag:#007185}
+*{box-sizing:border-box}body{margin:0;background:var(--zemin);color:var(--yazi);font-family:Arial,"Segoe UI",system-ui,sans-serif;line-height:1.45}
+.ust{background:var(--koyu);color:#fff}.ust .ic{max-width:980px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:12px}
+.ust img{width:46px;height:46px;border-radius:50%}.ust b{font-size:20px;letter-spacing:.2px}.ust b span{color:var(--tur)}
+.ust a{margin-left:auto;color:#fff;text-decoration:none;border:1px solid #5a6b7c;padding:7px 12px;border-radius:6px;font-size:14px}
+.alt{background:var(--lac);color:#fff}.alt .ic{max-width:980px;margin:0 auto;padding:8px 16px;display:flex;gap:18px;font-size:14px;overflow:auto;white-space:nowrap}
+.alt a{color:#fff;text-decoration:none;opacity:.92}.alt a.sec{border-bottom:2px solid var(--tur);opacity:1}
+main{max-width:980px;margin:0 auto;padding:16px}
+.kap{background:linear-gradient(135deg,#232f3e,#37475a);color:#fff;border-radius:10px;padding:22px 20px;margin-bottom:14px}
+.kap h1{margin:0 0 6px;font-size:26px}.kap p{margin:0;opacity:.9}
+.bey{background:#fff;border-left:4px solid var(--tur);padding:10px 14px;border-radius:6px;font-size:13px;color:var(--gri);margin-bottom:14px}
+h2{font-size:19px;margin:18px 0 10px}
+.iz{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.u{background:#fff;border-radius:10px;padding:12px;display:flex;flex-direction:column;text-decoration:none;color:inherit;border:1px solid #d5d9d9;position:relative}
+.u:hover{box-shadow:0 2px 8px rgba(15,17,17,.18)}.u img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:8px;background:#f3f3f3}
+.u em{position:absolute;top:10px;left:10px;background:#cc0c39;color:#fff;font-style:normal;font-size:12px;font-weight:700;padding:3px 8px;border-radius:4px}
+.u small{color:var(--bag);margin-top:9px;font-size:12px;text-transform:uppercase;letter-spacing:.4px}
+.u b{font-size:15px;margin:3px 0 4px;font-weight:700}.u span{color:var(--gri);font-size:13px;flex:1}
+.u i{font-style:normal;background:var(--sari);border:1px solid #fcd200;color:var(--yazi);text-align:center;padding:9px;border-radius:999px;font-size:14px;margin-top:10px}
+.u:hover i{background:var(--sariK)}
+.nas{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}.nas div{background:#fff;border-radius:10px;padding:14px;border:1px solid #d5d9d9}
+.nas b{display:block;margin-bottom:4px}.nas span{color:var(--gri);font-size:14px}.nas a{color:var(--bag)}.no{display:inline-block;background:var(--tur);color:#111;font-weight:700;border-radius:50%;width:26px;height:26px;text-align:center;line-height:26px;margin-bottom:8px}
+footer{background:var(--lac);color:#dfe3e6;margin-top:26px}footer .ic{max-width:980px;margin:0 auto;padding:18px 16px;font-size:12px}footer a{color:#fff}
+</style></head><body>
+<div class="ust"><div class="ic"><img src="finds/logo.jpg" alt="NurMinbar Finds"><b>NurMinbar <span>Finds</span></b><a href="https://www.instagram.com/nurminbar.finds/" rel="noopener">Follow on Instagram</a></div></div>
+<div class="alt"><div class="ic" id="k"></div></div>
 <main>
-
-<div class="kimlik">
- <img src="img/logo.png" alt="NurMinbar logo" width="88" height="88">
- <h1>NurMinbar</h1>
- <p class="alt">Quran verses, duas and calm reminders.<br>Every verse shown with its source.</p>
-</div>
-
-<nav class="sosyal" aria-label="Follow NurMinbar">
- <a href="https://www.youtube.com/@Nurminbar" aria-label="YouTube"><svg viewBox="0 0 24 24"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15V9l5.8 3z"/></svg></a>
- <a href="https://www.instagram.com/nurminbar/" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 3.9 2.4 7.2 2.3c1.2-.1 1.6-.1 4.8-.1zM12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 8.2a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4zm5.2-9.6a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4z"/></svg></a>
- <a href="https://www.tiktok.com/@nurminbar" aria-label="TikTok"><svg viewBox="0 0 24 24"><path d="M19.6 6.7a4.8 4.8 0 0 1-3.8-4.2V2h-3.4v13.7a2.9 2.9 0 1 1-2-2.8V9.4a6.3 6.3 0 1 0 5.4 6.3V8.7a8.2 8.2 0 0 0 4.8 1.5V6.8z"/></svg></a>
- <a href="https://www.facebook.com/nurminbar" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M24 12a12 12 0 1 0-13.9 11.9v-8.4H7.1V12h3V9.4c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2v3h-1.5c-1.5 0-2 .9-2 1.9V12h3.4l-.5 3.5h-2.9v8.4A12 12 0 0 0 24 12z"/></svg></a>
- <a href="https://x.com/nurminbar" aria-label="X"><svg viewBox="0 0 24 24"><path d="M18.2 2.3h3.4l-7.4 8.4 8.7 11.5h-6.8l-5.3-7-6.1 7H1.3l7.9-9L.8 2.3h7l4.8 6.4zm-1.2 17.9h1.9L7 4.2H5z"/></svg></a>
-</nav>
-
-<a class="kart" href="https://www.etsy.com/listing/4646118066">
- <img src="img/kemer.jpg" alt="Salah tracker: an arch with 365 stones to color, one for every day of prayer" width="900" height="900" style="width:100%;height:auto;display:block">
- <div class="ust"><div><div class="etiket">From our video</div>
-  <h2>Build your own prayer arch</h2>
-  <p>Print it and color one stone for every prayer. 365 day, monthly, Ramadan and kids charts.</p></div></div>
- <div class="cta dolu">Get the printable on Etsy</div>
-</a>
-
-<h2 class="bolum">Get ready for Ramadan 2027</h2>
-<p>Instant downloads from our Etsy shop. Print at home.</p>
-<div class="raf">
-<a href="https://www.etsy.com/listing/4644347675"><img src="img/cocuk.jpg" alt="Ramadan Activity Book for Kids" width="760" height="570"><b>Ramadan Activity Book for Kids</b><span>69 pages, ages 5 to 10</span></a>
-<a href="https://www.etsy.com/listing/4643219698"><img src="img/planlayici.jpg" alt="Ramadan Planner 2027" width="760" height="570"><b>Ramadan Planner 2027</b><span>Print it or use it on a tablet</span></a>
-<a href="https://www.etsy.com/listing/4644005332"><img src="img/dua.jpg" alt="56 Quran Dua Cards" width="760" height="570"><b>56 Quran Dua Cards</b><span>Arabic and English, with verse numbers</span></a>
-<a href="https://www.etsy.com/listing/4644363129"><img src="img/paket.jpg" alt="Ramadan 2027 Bundle" width="760" height="760"><b>Ramadan 2027 Bundle</b><span>Planner, dua cards and kids book</span></a>
-</div>
-<a class="tum" href="free/ramadan-kids-sample.pdf" style="margin-bottom:10px"><div class="cta cizgi" style="margin:0">Free: 5 Ramadan pages for kids (PDF)</div></a>
-<a class="tum" href="https://www.etsy.com/shop/NurMinbar"><div class="cta dolu" style="margin:0">See the whole shop</div></a>
-
-<a class="kart" href="https://www.patreon.com/cw/nurminbar">
- <div class="ust">
-  <div class="ikon"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></div>
-  <div><div class="etiket">Support · Patreon</div>
-  <h2>Keep the reminders coming</h2>
-  <p>Your support pays for sourced, ad-light reminders every day. A reward that keeps going, in shā' Allāh.</p></div>
- </div>
- <div class="cta cizgi">Support on Patreon →</div>
-</a>
-
-<div class="kucuk">
- <a href="https://www.youtube.com/@Nurminbar">Daily reminders<span>Watch on YouTube</span></a>
- <a href="#" aria-disabled="true">NurMinbar app<span>Coming soon</span></a>
-</div>
-
-<div class="guven"><b>How we work.</b> Every verse is shown with its reference. Arabic text: Tanzil. English: M. M. Pickthall (public domain). Recitations come from reciters' free, licensed sources. We do not give fatwas; for rulings, ask a qualified scholar.</div>
-
-<footer>© 2026 NurMinbar · <a href="privacy/">Privacy</a></footer>
+<div class="kap"><h1>Home finds that make life easier</h1><p>Every product from our videos, in one place. Tap a product to see it on Amazon.</p></div>
+<p class="bey"><b>Disclosure:</b> As an Amazon Associate we earn from qualifying purchases. Links on this page are affiliate links: if you buy through them we may earn a small commission, at no extra cost to you. Prices and availability are shown on Amazon.</p>
+<h2 id="b">All finds</h2><div class="iz" id="l"></div>
+<h2>How it works</h2>
+<div class="nas"><div><span class="no">1</span><b>Watch</b><span>We show a product in a short video on Instagram.</span></div><div><span class="no">2</span><b>Find it here</b><span>The same product is listed on this page, by category.</span></div><div><span class="no">3</span><b>Buy on Amazon</b><span>The button opens the product on Amazon. You pay Amazon directly.</span></div></div>
+<h2>More from NurMinbar</h2>
+<div class="nas"><div><b>Our channels</b><span><a href="https://www.instagram.com/nurminbar.finds/" rel="noopener">Instagram (Finds)</a> · <a href="https://www.instagram.com/nurminbar/" rel="noopener">Instagram</a> · <a href="https://www.youtube.com/@Nurminbar" rel="noopener">YouTube</a> · <a href="https://www.tiktok.com/@nurminbar" rel="noopener">TikTok</a> · <a href="https://www.facebook.com/nurminbar" rel="noopener">Facebook</a></span></div><div><b>Digital planners</b><span><a href="https://www.etsy.com/shop/NurMinbar" rel="noopener">Our Etsy shop</a> · <a href="free/ramadan-kids-sample.pdf">Free Ramadan kids sample (PDF)</a></span></div><div><b>Info</b><span><a href="privacy/">Privacy</a></span></div></div>
 </main>
-</body>
-</html>
+<footer><div class="ic">© NurMinbar Finds. This site is not operated by Amazon. Amazon and the Amazon logo are trademarks of Amazon.com, Inc. or its affiliates. Product names belong to their owners; product illustrations on this page are our own.<br>Contact: Instagram <a href="https://www.instagram.com/nurminbar.finds/" rel="noopener">@nurminbar.finds</a></div></footer>
+<script>
+fetch('finds/urunler.json?'+Date.now()).then(r=>r.json()).then(L=>{const l=document.getElementById('l'),k=document.getElementById('k'),b=document.getElementById('b');
+const K=['All',...new Set(L.map(u=>u.kat).filter(Boolean))];let sec='All';
+function ciz(){l.innerHTML='';const S=L.filter(u=>sec==='All'||u.kat===sec);b.textContent=sec==='All'?'All finds':sec;
+if(!S.length){l.innerHTML='<div class="u"><b>New finds are being added this week.</b><span>Follow @nurminbar.finds to see them first.</span></div>';return}
+for(const u of S){const a=document.createElement('a');a.className='u';a.href=u.link;a.target='_blank';a.rel='sponsored noopener nofollow';
+a.innerHTML=(u.one?'<em>Featured</em>':'')+(u.gorsel?'<img loading="lazy" src="'+u.gorsel+'" alt="">':'')+'<small></small><b></b><span></span><i>View on Amazon</i>';
+a.querySelector('small').textContent=u.kat||'';a.querySelector('b').textContent=u.ad;a.querySelector('span').textContent=u.not||'';l.appendChild(a)}
+k.innerHTML='';for(const x of K){const a=document.createElement('a');a.href='#';a.textContent=x;if(x===sec)a.className='sec';a.onclick=e=>{e.preventDefault();sec=x;ciz()};k.appendChild(a)}}
+ciz()}).catch(()=>{});
+</script></body></html>
