@@ -1,53 +1,292 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>NurMinbar Finds · Home finds that make life easier</title>
-<meta name="description" content="Useful home, kitchen and lighting finds from our videos. Every product link in one place.">
-<link rel="canonical" href="https://nurminbar.com/"><meta property="og:title" content="NurMinbar Finds"><meta property="og:description" content="Home finds that make life easier. Every product from our videos, in one place."><meta property="og:image" content="https://nurminbar.com/finds/logo.jpg">
-<link rel="icon" href="finds/logo.jpg">
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>NurMinbar Finds · The products from our videos</title>
+<meta name="description" content="Saw it in a NurMinbar Finds video? Find the exact product here. Viral gadgets and must-haves for home, kitchen, tech and car, with direct store links.">
+<link rel="canonical" href="https://nurminbar.com/">
+<meta property="og:title" content="NurMinbar Finds · The products from our videos">
+<meta property="og:description" content="Saw it in a video? Find the exact product here.">
+<meta property="og:image" content="https://nurminbar.com/logo.jpg">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#131921">
+<link rel="icon" href="logo.jpg">
+<link rel="preload" href="font/Manrope.ttf" as="font" type="font/ttf" crossorigin>
 <style>
-:root{--lac:#232f3e;--koyu:#131921;--tur:#ff9900;--sari:#ffd814;--sariK:#f7ca00;--zemin:#eaeded;--yazi:#0f1111;--gri:#565959;--bag:#007185}
-*{box-sizing:border-box}body{margin:0;background:var(--zemin);color:var(--yazi);font-family:Arial,"Segoe UI",system-ui,sans-serif;line-height:1.45}
-.ust{background:var(--koyu);color:#fff}.ust .ic{max-width:980px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:12px}
-.ust img{width:46px;height:46px;border-radius:50%}.ust b{font-size:20px;letter-spacing:.2px}.ust b span{color:var(--tur)}
-.ust a{margin-left:auto;color:#fff;text-decoration:none;border:1px solid #5a6b7c;padding:7px 12px;border-radius:6px;font-size:14px}
-.alt{background:var(--lac);color:#fff}.alt .ic{max-width:980px;margin:0 auto;padding:8px 16px;display:flex;gap:18px;font-size:14px;overflow:auto;white-space:nowrap}
-.alt a{color:#fff;text-decoration:none;opacity:.92}.alt a.sec{border-bottom:2px solid var(--tur);opacity:1}
-main{max-width:980px;margin:0 auto;padding:16px}
-.kap{background:linear-gradient(135deg,#232f3e,#37475a);color:#fff;border-radius:10px;padding:22px 20px;margin-bottom:14px}
-.kap h1{margin:0 0 6px;font-size:26px}.kap p{margin:0;opacity:.9}
-.bey{background:#fff;border-left:4px solid var(--tur);padding:10px 14px;border-radius:6px;font-size:13px;color:var(--gri);margin-bottom:14px}
-h2{font-size:19px;margin:18px 0 10px}
-.iz{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
-.u{background:#fff;border-radius:10px;padding:12px;display:flex;flex-direction:column;text-decoration:none;color:inherit;border:1px solid #d5d9d9;position:relative}
-.u:hover{box-shadow:0 2px 8px rgba(15,17,17,.18)}.u img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:8px;background:#f3f3f3}
-.u em{position:absolute;top:10px;left:10px;background:#cc0c39;color:#fff;font-style:normal;font-size:12px;font-weight:700;padding:3px 8px;border-radius:4px}
-.u small{color:var(--bag);margin-top:9px;font-size:12px;text-transform:uppercase;letter-spacing:.4px}
-.u b{font-size:15px;margin:3px 0 4px;font-weight:700}.u span{color:var(--gri);font-size:13px;flex:1}
-.u i{font-style:normal;background:var(--sari);border:1px solid #fcd200;color:var(--yazi);text-align:center;padding:9px;border-radius:999px;font-size:14px;margin-top:10px}
-.u:hover i{background:var(--sariK)}
-.nas{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}.nas div{background:#fff;border-radius:10px;padding:14px;border:1px solid #d5d9d9}
-.nas b{display:block;margin-bottom:4px}.nas span{color:var(--gri);font-size:14px}.nas a{color:var(--bag)}.no{display:inline-block;background:var(--tur);color:#111;font-weight:700;border-radius:50%;width:26px;height:26px;text-align:center;line-height:26px;margin-bottom:8px}
-footer{background:var(--lac);color:#dfe3e6;margin-top:26px}footer .ic{max-width:980px;margin:0 auto;padding:18px 16px;font-size:12px}footer a{color:#fff}
-</style></head><body>
-<div class="ust"><div class="ic"><img src="finds/logo.jpg" alt="NurMinbar Finds"><b>NurMinbar <span>Finds</span></b><a href="https://www.instagram.com/nurminbar.finds/" rel="noopener">Follow on Instagram</a></div></div>
-<div class="alt"><div class="ic" id="k"></div></div>
+@font-face{font-family:Manrope;src:url(font/Manrope.ttf);font-weight:200 800;font-display:swap}
+:root{
+  --ink:#0f1111;--navy:#131921;--navy2:#232f3e;--navy3:#37475a;
+  --orange:#ff9900;--orange2:#e47911;--yellow:#ffd814;--yellow2:#f7ca00;
+  --bg:#eaeded;--card:#fff;--line:#d5d9d9;--mute:#565959;--teal:#007185;
+  --r:14px;--sh:0 1px 2px rgba(15,17,17,.08),0 6px 18px rgba(15,17,17,.06);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;font:16px/1.5 Manrope,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+a{color:inherit}
+img{display:block;max-width:100%}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+:focus-visible{outline:3px solid var(--orange);outline-offset:2px;border-radius:6px}
+
+/* header */
+.top{background:var(--navy);color:#fff;position:sticky;top:0;z-index:20}
+.top .wrap{display:flex;align-items:center;gap:12px;height:60px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;letter-spacing:-.01em;font-size:18px;white-space:nowrap}
+.brand img{width:36px;height:36px;border-radius:9px}
+.brand b{color:var(--orange);font-weight:800}
+.search{flex:1;display:flex;min-width:0;background:#fff;border-radius:10px;overflow:hidden;height:40px}
+.search input{flex:1;min-width:0;border:0;padding:0 14px;font:inherit;font-size:15px;color:var(--ink);background:transparent;outline:0}
+.search span{display:grid;place-items:center;width:46px;background:var(--orange);color:var(--navy)}
+.search:focus-within{box-shadow:0 0 0 3px var(--orange)}
+.follow{display:none;text-decoration:none;font-weight:700;font-size:14px;padding:9px 14px;border:1px solid rgba(255,255,255,.35);border-radius:10px;white-space:nowrap}
+.follow:hover{border-color:#fff}
+@media(min-width:760px){.follow{display:block}}
+@media(max-width:520px){.brand span{display:none}}
+
+/* category strip */
+.cats{background:var(--navy2);color:#fff}
+.cats .wrap{display:flex;gap:8px;overflow-x:auto;padding-top:9px;padding-bottom:9px;scrollbar-width:none}
+.cats .wrap::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid transparent;background:transparent;color:#fff;font:inherit;font-weight:600;font-size:14px;padding:6px 14px;border-radius:999px;cursor:pointer}
+.chip:hover{border-color:rgba(255,255,255,.5)}
+.chip[aria-pressed=true]{background:#fff;color:var(--navy)}
+.chip small{opacity:.6;font-weight:600;margin-left:4px}
+
+/* hero */
+.hero{background:linear-gradient(180deg,var(--navy2) 0,#2d3d52 58%,var(--bg) 100%);color:#fff;padding:34px 0 46px}
+.hero .wrap{display:grid;gap:26px;align-items:center}
+@media(min-width:900px){.hero .wrap{grid-template-columns:1.1fr .9fr;gap:44px}.hero{padding:54px 0 70px}}
+.kick{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--orange)}
+.kick i{width:8px;height:8px;border-radius:50%;background:var(--orange);box-shadow:0 0 0 0 rgba(255,153,0,.7);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(255,153,0,0)}100%{box-shadow:0 0 0 0 rgba(255,153,0,0)}}
+h1{font-size:clamp(32px,6.2vw,56px);line-height:1.04;letter-spacing:-.03em;margin:12px 0 14px;font-weight:800}
+h1 em{font-style:normal;color:var(--orange)}
+.lead{font-size:clamp(16px,2.1vw,19px);color:#d7dde5;max-width:34em;margin:0 0 22px}
+.cta{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;font-weight:800;font-size:15px;padding:13px 20px;border-radius:999px;border:0;cursor:pointer;font-family:inherit}
+.btn.y{background:var(--yellow);color:var(--ink)}.btn.y:hover{background:var(--yellow2)}
+.btn.g{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.3)}.btn.g:hover{background:rgba(255,255,255,.18)}
+.stats{display:flex;gap:26px;margin-top:26px;color:#c5ccd6;font-size:13px}
+.stats b{display:block;color:#fff;font-size:22px;font-weight:800;letter-spacing:-.02em}
+
+/* hero feature card */
+.feat{background:var(--card);color:var(--ink);border-radius:20px;box-shadow:0 20px 50px rgba(0,0,0,.28);overflow:hidden}
+.feat .ph{aspect-ratio:16/10}
+.feat .in{padding:18px 20px 20px}
+.tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;padding:4px 9px;border-radius:6px;background:var(--navy);color:#fff}
+.tag.o{background:var(--orange);color:var(--navy)}
+.feat h2{font-size:21px;line-height:1.2;margin:10px 0 6px;letter-spacing:-.015em}
+.feat p{margin:0 0 14px;color:var(--mute);font-size:15px}
+.feat .btn{width:100%}
+.soon{padding:30px 24px;text-align:center}
+.soon .ring{width:74px;height:74px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;background:#fff4e0;color:var(--orange2)}
+.soon h2{margin:0 0 6px;font-size:21px}
+.soon p{margin:0 0 16px;color:var(--mute)}
+
+/* section */
+section{padding:34px 0}
+.head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:16px}
+.head h2{font-size:clamp(22px,3.2vw,28px);margin:0;letter-spacing:-.02em}
+.head p{margin:0;color:var(--mute);font-size:14px}
+
+/* grid */
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media(min-width:700px){.grid{grid-template-columns:repeat(3,1fr);gap:16px}}
+@media(min-width:1000px){.grid{grid-template-columns:repeat(4,1fr)}}
+.card{background:var(--card);border-radius:var(--r);box-shadow:var(--sh);display:flex;flex-direction:column;overflow:hidden;transition:transform .16s,box-shadow .16s;position:relative}
+.card:hover{transform:translateY(-3px);box-shadow:0 2px 4px rgba(15,17,17,.1),0 14px 30px rgba(15,17,17,.12)}
+.card.hit{outline:3px solid var(--orange)}
+.ph{position:relative;aspect-ratio:1;background:#f7f8f8;display:grid;place-items:center;overflow:hidden}
+.ph img{width:100%;height:100%;object-fit:cover}
+.ph svg.ic{width:38%;height:38%;opacity:.9}
+.ph .code{position:absolute;left:8px;top:8px;font-size:11px;font-weight:800;background:rgba(19,25,33,.86);color:#fff;padding:3px 7px;border-radius:6px;letter-spacing:.04em}
+.ph .new{position:absolute;right:8px;top:8px}
+.card .in{padding:12px 12px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card .k{font-size:11px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--teal)}
+.card h3{margin:0;font-size:15px;line-height:1.28;font-weight:700;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card p{margin:0;font-size:13px;color:var(--mute);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card .go{margin-top:auto;padding-top:8px;display:flex;gap:6px}
+.card .btn{flex:1;font-size:13.5px;padding:10px 10px;border-radius:999px}
+.card .v{flex:none;width:40px;padding:0;background:#f0f2f2;color:var(--ink)}
+.card .v:hover{background:#e3e6e6}
+.empty{grid-column:1/-1;background:var(--card);border:2px dashed var(--line);border-radius:var(--r);padding:38px 20px;text-align:center;color:var(--mute)}
+.empty b{display:block;color:var(--ink);font-size:18px;margin-bottom:4px}
+
+/* how */
+.how{display:grid;gap:12px}
+@media(min-width:760px){.how{grid-template-columns:repeat(3,1fr);gap:16px}}
+.step{background:var(--card);border-radius:var(--r);box-shadow:var(--sh);padding:20px}
+.step .n{width:36px;height:36px;border-radius:10px;background:var(--navy);color:var(--orange);display:grid;place-items:center;font-weight:800;margin-bottom:12px}
+.step h3{margin:0 0 4px;font-size:17px}
+.step p{margin:0;color:var(--mute);font-size:14.5px}
+
+/* promise band */
+.band{background:var(--navy);color:#fff;border-radius:20px;padding:26px 22px;display:grid;gap:18px}
+@media(min-width:800px){.band{grid-template-columns:repeat(3,1fr);padding:30px}}
+.band h3{margin:0 0 4px;font-size:16px;color:var(--orange)}
+.band p{margin:0;color:#cfd6df;font-size:14.5px}
+
+/* more */
+.more{display:grid;gap:12px;grid-template-columns:repeat(2,1fr)}
+@media(min-width:760px){.more{grid-template-columns:repeat(4,1fr);gap:16px}}
+.m{background:var(--card);border-radius:var(--r);box-shadow:var(--sh);padding:16px;text-decoration:none;display:flex;flex-direction:column;gap:4px;transition:transform .16s}
+.m:hover{transform:translateY(-2px)}
+.m b{font-size:15px}.m span{font-size:13px;color:var(--mute)}
+.m i{font-style:normal;color:var(--teal);font-weight:700;font-size:13px;margin-top:6px}
+
+footer{background:var(--navy);color:#b9c2cd;font-size:13px;padding:30px 0 40px;margin-top:20px}
+footer a{color:#fff}
+footer .row{display:flex;flex-wrap:wrap;gap:8px 18px;margin-bottom:14px;font-weight:600}
+footer p{margin:0 0 8px;max-width:70em}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,30px);background:var(--navy);color:#fff;padding:10px 16px;border-radius:999px;font-size:14px;font-weight:600;opacity:0;transition:.25s;pointer-events:none;z-index:30}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./" aria-label="NurMinbar Finds home"><img src="logo.jpg" alt="" width="36" height="36"><span>NurMinbar <b>Finds</b></span></a>
+    <label class="search"><input id="q" type="search" placeholder="Search a product or video code, e.g. F001" aria-label="Search products" autocomplete="off"><span aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span></label>
+    <a class="follow" href="https://www.instagram.com/nurminbar.finds/" rel="noopener">Follow on Instagram</a>
+  </div>
+</header>
+<nav class="cats" aria-label="Categories"><div class="wrap" id="cats"></div></nav>
+
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <span class="kick"><i></i>New finds every day</span>
+      <h1>Saw it in a video?<br><em>Find it here.</em></h1>
+      <p class="lead">Every product from our videos, in one place. Tap a find, check it at the store, done. No hunting through comments.</p>
+      <div class="cta">
+        <a class="btn y" href="#finds">Browse the finds</a>
+        <a class="btn g" href="https://www.instagram.com/nurminbar.finds/" rel="noopener">Watch the videos</a>
+      </div>
+      <div class="stats"><div><b id="sN">0</b>finds listed</div><div><b id="sC">0</b>categories</div><div><b>Daily</b>new videos</div></div>
+    </div>
+    <div class="feat" id="feat"></div>
+  </div>
+</div>
+
 <main>
-<div class="kap"><h1>Home finds that make life easier</h1><p>Every product from our videos, in one place. Tap a product to see it on Amazon.</p></div>
-<p class="bey"><b>Disclosure:</b> As an Amazon Associate we earn from qualifying purchases. Links on this page are affiliate links: if you buy through them we may earn a small commission, at no extra cost to you. Prices and availability are shown on Amazon.</p>
-<h2 id="b">All finds</h2><div class="iz" id="l"></div>
-<h2>How it works</h2>
-<div class="nas"><div><span class="no">1</span><b>Watch</b><span>We show a product in a short video on Instagram.</span></div><div><span class="no">2</span><b>Find it here</b><span>The same product is listed on this page, by category.</span></div><div><span class="no">3</span><b>Buy on Amazon</b><span>The button opens the product on Amazon. You pay Amazon directly.</span></div></div>
-<h2>More from NurMinbar</h2>
-<div class="nas"><div><b>Our channels</b><span><a href="https://www.instagram.com/nurminbar.finds/" rel="noopener">Instagram (Finds)</a> · <a href="https://www.instagram.com/nurminbar/" rel="noopener">Instagram</a> · <a href="https://www.youtube.com/@Nurminbar" rel="noopener">YouTube</a> · <a href="https://www.tiktok.com/@nurminbar" rel="noopener">TikTok</a> · <a href="https://www.facebook.com/nurminbar" rel="noopener">Facebook</a></span></div><div><b>Digital planners</b><span><a href="https://www.etsy.com/shop/NurMinbar" rel="noopener">Our Etsy shop</a> · <a href="free/ramadan-kids-sample.pdf">Free Ramadan kids sample (PDF)</a></span></div><div><b>Info</b><span><a href="privacy/">Privacy</a></span></div></div>
+<section id="finds">
+  <div class="wrap">
+    <div class="head"><h2 id="gT">All finds</h2><p id="gS"></p></div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="head"><h2>How it works</h2></div>
+    <div class="how">
+      <div class="step"><div class="n">1</div><h3>Watch</h3><p>Each video shows one product doing its job. The find code is in the caption, like F001.</p></div>
+      <div class="step"><div class="n">2</div><h3>Find it here</h3><p>Search the code or scroll the list. One card per product, newest first.</p></div>
+      <div class="step"><div class="n">3</div><h3>Check it at the store</h3><p>The button opens the product page at the store. You see the current price and reviews there.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="band">
+      <div><h3>One product per video</h3><p>The card links to the same product you saw, not a lookalike.</p></div>
+      <div><h3>Prices live at the store</h3><p>We don't print prices here, because they change. The store page is always current.</p></div>
+      <div><h3>Clearly marked links</h3><p>Store buttons are affiliate links. You pay the same; we may earn a commission.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="head"><h2>More from NurMinbar</h2></div>
+    <div class="more">
+      <a class="m" href="https://www.instagram.com/nurminbar/" rel="noopener"><b>NurMinbar</b><span>Quran, duas and calm reminders</span><i>Instagram →</i></a>
+      <a class="m" href="https://www.youtube.com/@Nurminbar" rel="noopener"><b>YouTube</b><span>Short videos, daily</span><i>Watch →</i></a>
+      <a class="m" href="https://www.etsy.com/shop/NurMinbar" rel="noopener"><b>Etsy shop</b><span>Digital planners and printables</span><i>Visit →</i></a>
+      <a class="m" href="free/ramadan-kids-sample.pdf"><b>Free PDF</b><span>Ramadan kids activity sample</span><i>Download →</i></a>
+    </div>
+  </div>
+</section>
 </main>
-<footer><div class="ic">© NurMinbar Finds. This site is not operated by Amazon. Amazon and the Amazon logo are trademarks of Amazon.com, Inc. or its affiliates. Product names belong to their owners; product illustrations on this page are our own.<br>Contact: Instagram <a href="https://www.instagram.com/nurminbar.finds/" rel="noopener">@nurminbar.finds</a></div></footer>
+
+<footer>
+  <div class="wrap">
+    <div class="row"><a href="https://www.instagram.com/nurminbar.finds/" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@nurminbar" rel="noopener">TikTok</a><a href="https://www.youtube.com/@Nurminbar" rel="noopener">YouTube</a><a href="https://www.facebook.com/nurminbar" rel="noopener">Facebook</a><a href="privacy/">Privacy</a></div>
+    <p><strong style="color:#fff">Affiliate disclosure.</strong> As an Amazon Associate we earn from qualifying purchases. Some links on this site are affiliate links: if you buy through them we may earn a commission at no extra cost to you.</p>
+    <p>This site is not operated by, sponsored by or endorsed by Amazon or any other store. Product names and trademarks belong to their owners. Prices and availability are shown at the store and can change.</p>
+    <p>© <span id="y"></span> NurMinbar</p>
+  </div>
+</footer>
+<div class="toast" id="toast" role="status"></div>
+
 <script>
-fetch('finds/urunler.json?'+Date.now()).then(r=>r.json()).then(L=>{const l=document.getElementById('l'),k=document.getElementById('k'),b=document.getElementById('b');
-const K=['All',...new Set(L.map(u=>u.kat).filter(Boolean))];let sec='All';
-function ciz(){l.innerHTML='';const S=L.filter(u=>sec==='All'||u.kat===sec);b.textContent=sec==='All'?'All finds':sec;
-if(!S.length){l.innerHTML='<div class="u"><b>New finds are being added this week.</b><span>Follow @nurminbar.finds to see them first.</span></div>';return}
-for(const u of S){const a=document.createElement('a');a.className='u';a.href=u.link;a.target='_blank';a.rel='sponsored noopener nofollow';
-a.innerHTML=(u.one?'<em>Featured</em>':'')+(u.gorsel?'<img loading="lazy" src="'+u.gorsel+'" alt="">':'')+'<small></small><b></b><span></span><i>View on Amazon</i>';
-a.querySelector('small').textContent=u.kat||'';a.querySelector('b').textContent=u.ad;a.querySelector('span').textContent=u.not||'';l.appendChild(a)}
-k.innerHTML='';for(const x of K){const a=document.createElement('a');a.href='#';a.textContent=x;if(x===sec)a.className='sec';a.onclick=e=>{e.preventDefault();sec=x;ciz()};k.appendChild(a)}}
-ciz()}).catch(()=>{});
-</script></body></html>
+const IC={
+ Lighting:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.800 1-2.500A6 6 0 0 0 12 3z"/>',
+ Kitchen:'<path d="M6 3v7a2 2 0 0 0 4 0V3M8 12v9M16 3c-1.700 1.500-2.500 3.500-2.500 6 0 1.500 1 2.500 2.500 3v9"/>',
+ Home:'<path d="M3 11.500 12 4l9 7.500M5.500 10v10h13V10M10 20v-6h4v6"/>',
+ Tech:'<rect x="4" y="5" width="16" height="11" rx="1.500"/><path d="M8 20h8M12 16v4"/>',
+ Car:'<path d="M5 16V11l2-5h10l2 5v5M3 16h18M7 16v2M17 16v2M6.500 11h11"/>',
+ Beauty:'<path d="M12 3l1.800 4.700L18.500 9l-4.700 1.800L12 15.500l-1.800-4.700L5.500 9l4.700-1.300z"/><path d="M18 15.500l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/>',
+ Other:'<path d="M12 3l8 4.500v9L12 21l-8-4.500v-9zM4 7.500l8 4.500 8-4.500M12 12v9"/>'
+};
+const TINT={Lighting:['#fff4dc','#e47911'],Kitchen:['#e7f6ef','#0a7c53'],Home:['#e8f1fb','#1f5fa8'],Tech:['#eeeafc','#5a3fc0'],Car:['#fdeaea','#b3261e'],Beauty:['#fdebf3','#b4307a'],Other:['#eef0f2','#37475a']};
+const STORE={amazon:'View on Amazon',trendyol:"Trendyol'da gör",etsy:'View on Etsy'};
+const $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const icon=k=>`<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="${(TINT[k]||TINT.Other)[1]}" stroke-width="1.500" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[k]||IC.Other}</svg>`;
+const media=p=>p.gorsel?`<img src="${esc(p.gorsel)}" alt="${esc(p.ad)}" loading="lazy">`:icon(p.kat);
+const bg=k=>`background:${(TINT[k]||TINT.Other)[0]}`;
+const isNew=p=>p.tarih&&(Date.now()-new Date(p.tarih))<7*864e5;
+let P=[],cat='All',q='';
+
+function card(p){
+  const lbl=STORE[p.magaza||'amazon']||'View at store';
+  return `<article class="card" id="${esc((p.kod||'').toLowerCase())}">
+    <div class="ph" style="${p.gorsel?'':bg(p.kat)}">${media(p)}${p.kod?`<span class="code">${esc(p.kod)}</span>`:''}${isNew(p)?'<span class="tag o new">New</span>':''}</div>
+    <div class="in"><span class="k">${esc(p.kat||'Find')}</span><h3>${esc(p.ad)}</h3>${p.not?`<p>${esc(p.not)}</p>`:''}
+      <div class="go"><a class="btn y" href="${esc(p.link)}" target="_blank" rel="sponsored noopener">${lbl}</a>${p.video?`<a class="btn v" href="${esc(p.video)}" target="_blank" rel="noopener" aria-label="Watch the video" title="Watch the video"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></a>`:`<button class="btn v" data-s="${esc(p.kod||'')}" aria-label="Copy link to this find" title="Copy link"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"><path d="M10 14a4 4 0 0 0 5.700 0l3-3a4 4 0 0 0-5.700-5.700l-1 1M14 10a4 4 0 0 0-5.700 0l-3 3a4 4 0 0 0 5.700 5.700l1-1"/></svg></button>`}</div>
+    </div></article>`;
+}
+function draw(){
+  const t=q.trim().toLowerCase();
+  const L=P.filter(p=>(cat==='All'||p.kat===cat)&&(!t||[p.ad,p.not,p.kat,p.kod].join(' ').toLowerCase().includes(t)));
+  $('#gT').textContent=t?`Results for “${q.trim()}”`:(cat==='All'?'All finds':cat);
+  $('#gS').textContent=P.length?`${L.length} of ${P.length}`:'';
+  $('#grid').innerHTML=L.length?L.map(card).join(''):(P.length
+    ?`<div class="empty"><b>Nothing matches that yet</b>Try another word, or check the find code in the video caption.</div>`
+    :`<div class="empty"><b>The first finds are on their way</b>We add a product here the day its video goes up. Follow <a href="https://www.instagram.com/nurminbar.finds/" rel="noopener">@nurminbar.finds</a> to catch them first.</div>`);
+}
+function chips(){
+  const C={};P.forEach(p=>C[p.kat||'Other']=(C[p.kat||'Other']||0)+1);
+  const base=['Lighting','Kitchen','Home','Tech','Car','Beauty'];
+  const names=['All',...new Set([...base,...Object.keys(C)])];
+  $('#cats').innerHTML=names.map(n=>`<button class="chip" aria-pressed="${n===cat}" data-c="${esc(n)}">${esc(n)}${n!=='All'&&C[n]?`<small>${C[n]}</small>`:''}</button>`).join('');
+  $('#sN').textContent=P.length;$('#sC').textContent=Object.keys(C).length||base.length;
+}
+function feature(){
+  const p=P.find(x=>x.one)||P[0];
+  $('#feat').innerHTML=p?`<div class="ph" style="${p.gorsel?'':bg(p.kat)}">${media(p)}${p.kod?`<span class="code">${esc(p.kod)}</span>`:''}</div>
+    <div class="in"><span class="tag o">Latest find</span><h2>${esc(p.ad)}</h2><p>${esc(p.not||'')}</p><a class="btn y" href="${esc(p.link)}" target="_blank" rel="sponsored noopener">${STORE[p.magaza||'amazon']||'View at store'}</a></div>`
+   :`<div class="soon"><div class="ring"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.500"/><path d="m20 20-4.200-4.200"/><path d="M11 8.200l.9 1.900 2 .3-1.500 1.400.4 2-1.800-1-1.800 1 .4-2L8.100 10.400l2-.3z" fill="currentColor" stroke="none"/></svg></div>
+     <h2>First find drops soon</h2><p>We're picking the products for the first videos now. Follow so you see them the day they land.</p><a class="btn y" href="https://www.instagram.com/nurminbar.finds/" rel="noopener">Follow @nurminbar.finds</a></div>`;
+}
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('on'),1800)}
+function jump(){const h=location.hash.slice(1).toLowerCase();if(!h||h==='finds')return;const e=document.getElementById(h);if(e){e.classList.add('hit');e.scrollIntoView({block:'center'})}}
+
+document.addEventListener('click',e=>{
+  const c=e.target.closest('[data-c]');if(c){cat=c.dataset.c;chips();draw();$('#finds').scrollIntoView();return}
+  const s=e.target.closest('[data-s]');if(s){const u=location.origin+location.pathname+'#'+s.dataset.s.toLowerCase();(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>toast('Link copied'),()=>toast(u))}
+});
+$('#q').addEventListener('input',e=>{q=e.target.value;draw()});
+$('#y').textContent=new Date().getFullYear();
+fetch('urunler.json',{cache:'no-cache'}).then(r=>r.json()).catch(()=>[]).then(d=>{
+  P=(Array.isArray(d)?d:[]).filter(p=>p&&p.ad&&p.link).sort((a,b)=>String(b.tarih||'').localeCompare(String(a.tarih||'')));
+  chips();feature();draw();jump();
+});
+chips();feature();draw();
+</script>
+</body>
+</html>
