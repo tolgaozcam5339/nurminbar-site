@@ -120,6 +120,8 @@ section{padding:34px 0}
 .yt{flex:none;width:100%;height:100%;scroll-snap-align:start;background:#131921;display:flex;flex-direction:column;justify-content:center;gap:10px}
 .yt iframe{width:100%;aspect-ratio:16/9;border:0;display:block}
 .yt small{color:#cfd6df;font-size:12px;text-align:center;padding:0 10px}
+.ar{position:absolute;top:50%;translate:0 -50%;width:40px;height:40px;border:0;border-radius:50%;background:rgba(255,255,255,.92);color:var(--ink);font:700 24px/1 Manrope,system-ui;cursor:pointer;box-shadow:0 1px 5px rgba(0,0,0,.35);z-index:1}
+.ar.l{left:8px}.ar.r{right:8px}.ar:hover{background:#fff}
 .dots{position:absolute;left:0;right:0;bottom:4px;display:flex;justify-content:center}
 .dots button{border:0;background:none;padding:8px 4px;cursor:pointer}
 .dots button::before{content:"";display:block;width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.75);box-shadow:0 0 0 1px rgba(15,17,17,.45)}
@@ -252,10 +254,10 @@ const $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>"']/g,c=
 const icon=k=>`<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="${(TINT[k]||TINT.Other)[1]}" stroke-width="1.500" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[k]||IC.Other}</svg>`;
 const media=p=>{const G=p.gorseller||(p.gorsel?[p.gorsel]:[]);
   const S=[];
-  if(/^[\w-]{11}$/.test(p.yt||''))S.push(`<div class="yt"><iframe src="https://www.youtube-nocookie.com/embed/${p.yt}?rel=0&playsinline=1" title="Video of this type of light" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><small>Same type of light · video by ${esc(p.ytkim)} on YouTube</small></div>`);
   G.forEach((g,i)=>S.push(`<img src="${esc(g)}" alt="${esc(p.ad)}, picture ${i+1}" loading="lazy">`));
+  if(/^[\w-]{11}$/.test(p.yt||''))S.push(`<div class="yt"><iframe src="https://www.youtube-nocookie.com/embed/${p.yt}?rel=0&playsinline=1" title="Video of this type of light" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><small>Same type of light · video by ${esc(p.ytkim)} on YouTube</small></div>`);
   if(!S.length)return icon(p.kat);
-  return `<div class="gal" tabindex="0" aria-label="${esc(p.ad)}, ${S.length} items">${S.join('')}</div>${S.length>1?`<div class="dots">${S.map((_,i)=>`<button data-g="${i}" class="${i?'':'on'}" aria-label="Picture ${i+1}"></button>`).join('')}</div>`:''}`};
+  return `<div class="gal" tabindex="0" aria-label="${esc(p.ad)}, ${S.length} items">${S.join('')}</div>${S.length>1?`<button class="ar l" data-d="-1" aria-label="Previous picture">‹</button><button class="ar r" data-d="1" aria-label="Next picture">›</button><div class="dots">${S.map((_,i)=>`<button data-g="${i}" class="${i?'':'on'}" aria-label="Picture ${i+1}"></button>`).join('')}</div>`:''}`};
 const bg=k=>`background:${(TINT[k]||TINT.Other)[0]}`;
 const isNew=p=>p.tarih&&(Date.now()-new Date(p.tarih))<7*864e5;
 let P=[],cat='All',q='';
@@ -297,6 +299,7 @@ function jump(){const h=location.hash.slice(1).toLowerCase();if(!h||h==='finds')
 document.addEventListener('scroll',e=>{const g=e.target;if(!g.classList||!g.classList.contains('gal'))return;
   const n=Math.round(g.scrollLeft/g.clientWidth);g.parentElement.querySelectorAll('.dots button').forEach((b,i)=>b.classList.toggle('on',i===n))},true);
 document.addEventListener('click',e=>{
+  const r=e.target.closest('[data-d]');if(r){const g=r.closest('.ph').querySelector('.gal'),n=g.children.length,i=Math.round(g.scrollLeft/g.clientWidth);g.scrollTo({left:g.clientWidth*((i+ +r.dataset.d+n)%n),behavior:'smooth'});return}
   const d=e.target.closest('[data-g]');if(d){const g=d.closest('.ph').querySelector('.gal');g.scrollTo({left:g.clientWidth*d.dataset.g,behavior:'smooth'});return}
   const c=e.target.closest('[data-c]');if(c){cat=c.dataset.c;chips();draw();$('#finds').scrollIntoView();return}
   const s=e.target.closest('[data-s]');if(s){const u=location.origin+location.pathname+'#'+s.dataset.s.toLowerCase();(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>toast('Link copied'),()=>toast(u))}
