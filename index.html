@@ -117,6 +117,9 @@ section{padding:34px 0}
 .gal{position:absolute;inset:0;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
 .gal::-webkit-scrollbar{display:none}
 .gal img{flex:none;width:100%;height:100%;object-fit:cover;scroll-snap-align:start}
+.yt{flex:none;width:100%;height:100%;scroll-snap-align:start;background:#131921;display:flex;flex-direction:column;justify-content:center;gap:10px}
+.yt iframe{width:100%;aspect-ratio:16/9;border:0;display:block}
+.yt small{color:#cfd6df;font-size:12px;text-align:center;padding:0 10px}
 .dots{position:absolute;left:0;right:0;bottom:4px;display:flex;justify-content:center}
 .dots button{border:0;background:none;padding:8px 4px;cursor:pointer}
 .dots button::before{content:"";display:block;width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.75);box-shadow:0 0 0 1px rgba(15,17,17,.45)}
@@ -248,8 +251,11 @@ const STORE={amazon:'View on Amazon',trendyol:"Trendyol'da gör",etsy:'View on E
 const $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const icon=k=>`<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="${(TINT[k]||TINT.Other)[1]}" stroke-width="1.500" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[k]||IC.Other}</svg>`;
 const media=p=>{const G=p.gorseller||(p.gorsel?[p.gorsel]:[]);
-  if(!G.length)return icon(p.kat);
-  return `<div class="gal" tabindex="0" aria-label="${esc(p.ad)}, ${G.length} pictures">${G.map((g,i)=>`<img src="${esc(g)}" alt="${esc(p.ad)}, picture ${i+1}" loading="lazy">`).join('')}</div>${G.length>1?`<div class="dots">${G.map((_,i)=>`<button data-g="${i}" class="${i?'':'on'}" aria-label="Picture ${i+1}"></button>`).join('')}</div>`:''}`};
+  const S=[];
+  if(/^[\w-]{11}$/.test(p.yt||''))S.push(`<div class="yt"><iframe src="https://www.youtube-nocookie.com/embed/${p.yt}?rel=0&playsinline=1" title="Video of this type of light" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><small>Same type of light · video by ${esc(p.ytkim)} on YouTube</small></div>`);
+  G.forEach((g,i)=>S.push(`<img src="${esc(g)}" alt="${esc(p.ad)}, picture ${i+1}" loading="lazy">`));
+  if(!S.length)return icon(p.kat);
+  return `<div class="gal" tabindex="0" aria-label="${esc(p.ad)}, ${S.length} items">${S.join('')}</div>${S.length>1?`<div class="dots">${S.map((_,i)=>`<button data-g="${i}" class="${i?'':'on'}" aria-label="Picture ${i+1}"></button>`).join('')}</div>`:''}`};
 const bg=k=>`background:${(TINT[k]||TINT.Other)[0]}`;
 const isNew=p=>p.tarih&&(Date.now()-new Date(p.tarih))<7*864e5;
 let P=[],cat='All',q='';
@@ -257,7 +263,7 @@ let P=[],cat='All',q='';
 function card(p){
   const lbl=STORE[p.magaza||'amazon']||'View at store';
   return `<article class="card" id="${esc((p.kod||'').toLowerCase())}">
-    <div class="ph" style="${(p.gorsel||p.gorseller)?'':bg(p.kat)}">${media(p)}${p.kod?`<span class="code">${esc(p.kod)}</span>`:''}${isNew(p)?'<span class="tag o new">New</span>':''}</div>
+    <div class="ph" style="${(p.yt||p.gorsel||(p.gorseller||[]).length)?'':bg(p.kat)}">${media(p)}${p.kod?`<span class="code">${esc(p.kod)}</span>`:''}${isNew(p)?'<span class="tag o new">New</span>':''}</div>
     <div class="in"><span class="k">${esc(p.kat||'Find')}</span><h3>${esc(p.ad)}</h3>${p.not?`<p>${esc(p.not)}</p>`:''}
       <div class="go"><a class="btn y" href="${esc(p.link)}" target="_blank" rel="sponsored noopener">${lbl}</a>${p.video?`<a class="btn v" href="${esc(p.video)}" target="_blank" rel="noopener" aria-label="Watch the video" title="Watch the video"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></a>`:`<button class="btn v" data-s="${esc(p.kod||'')}" aria-label="Copy link to this find" title="Copy link"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"><path d="M10 14a4 4 0 0 0 5.700 0l3-3a4 4 0 0 0-5.700-5.700l-1 1M14 10a4 4 0 0 0-5.700 0l-3 3a4 4 0 0 0 5.700 5.700l1-1"/></svg></button>`}</div>
     </div></article>`;
@@ -280,7 +286,7 @@ function chips(){
 }
 function feature(){
   const p=P.find(x=>x.one)||P[0];
-  $('#feat').innerHTML=p?`<div class="ph" style="${(p.gorsel||p.gorseller)?'':bg(p.kat)}">${media(p)}${p.kod?`<span class="code">${esc(p.kod)}</span>`:''}</div>
+  $('#feat').innerHTML=p?`<div class="ph" style="${(p.yt||p.gorsel||(p.gorseller||[]).length)?'':bg(p.kat)}">${media(p)}${p.kod?`<span class="code">${esc(p.kod)}</span>`:''}</div>
     <div class="in"><span class="tag o">Latest find</span><h2>${esc(p.ad)}</h2><p>${esc(p.not||'')}</p><a class="btn y" href="${esc(p.link)}" target="_blank" rel="sponsored noopener">${STORE[p.magaza||'amazon']||'View at store'}</a></div>`
    :`<div class="soon"><div class="ring"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.500"/><path d="m20 20-4.200-4.200"/><path d="M11 8.200l.9 1.900 2 .3-1.500 1.400.4 2-1.800-1-1.800 1 .4-2L8.100 10.400l2-.3z" fill="currentColor" stroke="none"/></svg></div>
      <h2>First find drops soon</h2><p>We're picking the products for the first videos now. Follow so you see them the day they land.</p><a class="btn y" href="https://www.instagram.com/nurminbar.finds/" rel="noopener">Follow @nurminbar.finds</a></div>`;

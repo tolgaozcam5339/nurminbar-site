@@ -6,12 +6,10 @@
   "kat": "Lighting",
   "magaza": "amazon",
   "link": "https://www.amazon.com/dp/B09W33N1DX?tag=nurminbar-20",
-  "gorseller": [
-   "f001_1.jpg",
-   "f001_2.jpg",
-   "f001_3.jpg"
-  ],
+  "gorseller": [],
   "one": true,
-  "tarih": "2026-12-31"
+  "tarih": "2026-12-31",
+  "yt": "tupVrs5LL0s",
+  "ytkim": "We4you"
  }
 ]
