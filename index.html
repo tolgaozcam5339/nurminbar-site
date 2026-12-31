@@ -249,7 +249,7 @@ const IC={
  Other:'<path d="M12 3l8 4.500v9L12 21l-8-4.500v-9zM4 7.500l8 4.500 8-4.500M12 12v9"/>'
 };
 const TINT={Lighting:['#fff4dc','#e47911'],Kitchen:['#e7f6ef','#0a7c53'],Home:['#e8f1fb','#1f5fa8'],Tech:['#eeeafc','#5a3fc0'],Car:['#fdeaea','#b3261e'],Beauty:['#fdebf3','#b4307a'],Other:['#eef0f2','#37475a']};
-const STORE={amazon:'View on Amazon',trendyol:"Trendyol'da gör",etsy:'View on Etsy'};
+const STORE={amazon:'View on Amazon',amazontr:"Amazon Türkiye'de gör",trendyol:"Trendyol'da gör",etsy:'View on Etsy'};
 const $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const icon=k=>`<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="${(TINT[k]||TINT.Other)[1]}" stroke-width="1.500" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[k]||IC.Other}</svg>`;
 const media=p=>{const G=p.gorseller||(p.gorsel?[p.gorsel]:[]);
