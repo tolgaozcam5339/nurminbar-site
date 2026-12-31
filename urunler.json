@@ -1,1 +1,17 @@
-[]
+[
+ {
+  "kod": "F001",
+  "ad": "Wireless Motion Sensor Under-Cabinet Light Bar",
+  "not": "Lights up when you walk in. USB rechargeable, no wires to run. For kitchens, closets and shelves.",
+  "kat": "Lighting",
+  "magaza": "amazon",
+  "link": "https://www.amazon.com/dp/B09W33N1DX?tag=nurminbar-20",
+  "gorseller": [
+   "f001_1.jpg",
+   "f001_2.jpg",
+   "f001_3.jpg"
+  ],
+  "one": true,
+  "tarih": "2026-12-31"
+ }
+]

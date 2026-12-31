@@ -113,6 +113,16 @@ section{padding:34px 0}
 .empty{grid-column:1/-1;background:var(--card);border:2px dashed var(--line);border-radius:var(--r);padding:38px 20px;text-align:center;color:var(--mute)}
 .empty b{display:block;color:var(--ink);font-size:18px;margin-bottom:4px}
 
+/* gallery */
+.gal{position:absolute;inset:0;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.gal::-webkit-scrollbar{display:none}
+.gal img{flex:none;width:100%;height:100%;object-fit:cover;scroll-snap-align:start}
+.dots{position:absolute;left:0;right:0;bottom:4px;display:flex;justify-content:center}
+.dots button{border:0;background:none;padding:8px 4px;cursor:pointer}
+.dots button::before{content:"";display:block;width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.75);box-shadow:0 0 0 1px rgba(15,17,17,.45)}
+.dots .on::before{background:var(--orange)}
+.feat .ph{aspect-ratio:1}
+
 /* how */
 .how{display:grid;gap:12px}
 @media(min-width:760px){.how{grid-template-columns:repeat(3,1fr);gap:16px}}
@@ -193,7 +203,7 @@ footer p{margin:0 0 8px;max-width:70em}
 <section>
   <div class="wrap">
     <div class="band">
-      <div><h3>One product per video</h3><p>The card links to the same product you saw, not a lookalike.</p></div>
+      <div><h3>One product per video</h3><p>Each card links to the product shown, or the closest match we could find.</p></div>
       <div><h3>Prices live at the store</h3><p>We don't print prices here, because they change. The store page is always current.</p></div>
       <div><h3>Clearly marked links</h3><p>Store buttons are affiliate links. You pay the same; we may earn a commission.</p></div>
     </div>
@@ -237,7 +247,9 @@ const TINT={Lighting:['#fff4dc','#e47911'],Kitchen:['#e7f6ef','#0a7c53'],Home:['
 const STORE={amazon:'View on Amazon',trendyol:"Trendyol'da gör",etsy:'View on Etsy'};
 const $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const icon=k=>`<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="${(TINT[k]||TINT.Other)[1]}" stroke-width="1.500" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[k]||IC.Other}</svg>`;
-const media=p=>p.gorsel?`<img src="${esc(p.gorsel)}" alt="${esc(p.ad)}" loading="lazy">`:icon(p.kat);
+const media=p=>{const G=p.gorseller||(p.gorsel?[p.gorsel]:[]);
+  if(!G.length)return icon(p.kat);
+  return `<div class="gal" tabindex="0" aria-label="${esc(p.ad)}, ${G.length} pictures">${G.map((g,i)=>`<img src="${esc(g)}" alt="${esc(p.ad)}, picture ${i+1}" loading="lazy">`).join('')}</div>${G.length>1?`<div class="dots">${G.map((_,i)=>`<button data-g="${i}" class="${i?'':'on'}" aria-label="Picture ${i+1}"></button>`).join('')}</div>`:''}`};
 const bg=k=>`background:${(TINT[k]||TINT.Other)[0]}`;
 const isNew=p=>p.tarih&&(Date.now()-new Date(p.tarih))<7*864e5;
 let P=[],cat='All',q='';
@@ -245,7 +257,7 @@ let P=[],cat='All',q='';
 function card(p){
   const lbl=STORE[p.magaza||'amazon']||'View at store';
   return `<article class="card" id="${esc((p.kod||'').toLowerCase())}">
-    <div class="ph" style="${p.gorsel?'':bg(p.kat)}">${media(p)}${p.kod?`<span class="code">${esc(p.kod)}</span>`:''}${isNew(p)?'<span class="tag o new">New</span>':''}</div>
+    <div class="ph" style="${(p.gorsel||p.gorseller)?'':bg(p.kat)}">${media(p)}${p.kod?`<span class="code">${esc(p.kod)}</span>`:''}${isNew(p)?'<span class="tag o new">New</span>':''}</div>
     <div class="in"><span class="k">${esc(p.kat||'Find')}</span><h3>${esc(p.ad)}</h3>${p.not?`<p>${esc(p.not)}</p>`:''}
       <div class="go"><a class="btn y" href="${esc(p.link)}" target="_blank" rel="sponsored noopener">${lbl}</a>${p.video?`<a class="btn v" href="${esc(p.video)}" target="_blank" rel="noopener" aria-label="Watch the video" title="Watch the video"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></a>`:`<button class="btn v" data-s="${esc(p.kod||'')}" aria-label="Copy link to this find" title="Copy link"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"><path d="M10 14a4 4 0 0 0 5.700 0l3-3a4 4 0 0 0-5.700-5.700l-1 1M14 10a4 4 0 0 0-5.700 0l-3 3a4 4 0 0 0 5.700 5.700l1-1"/></svg></button>`}</div>
     </div></article>`;
@@ -268,7 +280,7 @@ function chips(){
 }
 function feature(){
   const p=P.find(x=>x.one)||P[0];
-  $('#feat').innerHTML=p?`<div class="ph" style="${p.gorsel?'':bg(p.kat)}">${media(p)}${p.kod?`<span class="code">${esc(p.kod)}</span>`:''}</div>
+  $('#feat').innerHTML=p?`<div class="ph" style="${(p.gorsel||p.gorseller)?'':bg(p.kat)}">${media(p)}${p.kod?`<span class="code">${esc(p.kod)}</span>`:''}</div>
     <div class="in"><span class="tag o">Latest find</span><h2>${esc(p.ad)}</h2><p>${esc(p.not||'')}</p><a class="btn y" href="${esc(p.link)}" target="_blank" rel="sponsored noopener">${STORE[p.magaza||'amazon']||'View at store'}</a></div>`
    :`<div class="soon"><div class="ring"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.500"/><path d="m20 20-4.200-4.200"/><path d="M11 8.200l.9 1.900 2 .3-1.500 1.400.4 2-1.800-1-1.800 1 .4-2L8.100 10.400l2-.3z" fill="currentColor" stroke="none"/></svg></div>
      <h2>First find drops soon</h2><p>We're picking the products for the first videos now. Follow so you see them the day they land.</p><a class="btn y" href="https://www.instagram.com/nurminbar.finds/" rel="noopener">Follow @nurminbar.finds</a></div>`;
@@ -276,7 +288,10 @@ function feature(){
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('on'),1800)}
 function jump(){const h=location.hash.slice(1).toLowerCase();if(!h||h==='finds')return;const e=document.getElementById(h);if(e){e.classList.add('hit');e.scrollIntoView({block:'center'})}}
 
+document.addEventListener('scroll',e=>{const g=e.target;if(!g.classList||!g.classList.contains('gal'))return;
+  const n=Math.round(g.scrollLeft/g.clientWidth);g.parentElement.querySelectorAll('.dots button').forEach((b,i)=>b.classList.toggle('on',i===n))},true);
 document.addEventListener('click',e=>{
+  const d=e.target.closest('[data-g]');if(d){const g=d.closest('.ph').querySelector('.gal');g.scrollTo({left:g.clientWidth*d.dataset.g,behavior:'smooth'});return}
   const c=e.target.closest('[data-c]');if(c){cat=c.dataset.c;chips();draw();$('#finds').scrollIntoView();return}
   const s=e.target.closest('[data-s]');if(s){const u=location.origin+location.pathname+'#'+s.dataset.s.toLowerCase();(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>toast('Link copied'),()=>toast(u))}
 });
